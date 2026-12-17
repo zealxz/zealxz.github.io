@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-os="win">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>弈鸣 . Yiming</title>
+  <meta name="description" content="弈鸣 (Yiming · @zealxz) — Local-first AI & native software. Nova v0.4.2, Inkstone, Steelyard, CleanOnce, TrialGuard, eDiscovery Preflight.">
+  <meta name="theme-color" content="#06070A">
+  <link rel="canonical" href="https://zealxz.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="弈鸣 · Yiming — Local-First AI & Native Software">
+  <meta property="og:description" content="Nova v0.4.2 (~10.3 MiB bi-temporal personal AI) & 5 native Apple apps (Inkstone, Steelyard, CleanOnce, TrialGuard, eDiscovery Preflight).">
+  <meta property="og:url" content="https://zealxz.github.io/">
+  <meta property="og:image" content="https://zealxz.github.io/assets/yiming-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306070A'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23F59E0B' stroke-width='2' stroke-dasharray='6 4' stroke-linecap='round'/%3E%3Cpath d='M16 7.5L18.3 13.7L24.5 16L18.3 18.3L16 24.5L13.7 18.3L7.5 16L13.7 13.7Z' fill='%232DD4BF'/%3E%3C/svg%3E">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const ua = navigator.userAgent || "";
+      const uad = navigator.userAgentData;
+      const plat = (uad && uad.platform) || navigator.platform || "";
+      const isCoarseTouch = Boolean(window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches);
+      const isTouchIpad = (!uad || uad.mobile !== false)
+        && (/mac/i.test(plat) || /macintosh/i.test(ua))
+        && navigator.maxTouchPoints > 1
+        && isCoarseTouch;
+      const isMobile = Boolean(uad && uad.mobile)
+        || /android|iphone|ipad|ipod|mobile|harmonyos|webos|blackberry/i.test(ua)
+        || isTouchIpad;
+
+      let os = "win";
+      if (isMobile) os = "mobile";
+      else if (/win/i.test(plat) || /windows/i.test(ua)) os = "win";
+      else if (/mac/i.test(plat) || /macintosh|mac os/i.test(ua)) os = "mac";
+      else if (/linux|x11|cros/i.test(plat) || /linux/i.test(ua)) os = "linux";
+      root.dataset.os = os;
+
+      let theme = "dark";
+      try {
+        const saved = localStorage.getItem("yiming_theme_v2");
+        if (saved === "light" || saved === "dark") theme = saved;
+      } catch (_) {}
+      root.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <a href="#main" class="skip" data-i18n="skipMain">跳至正文</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  <canvas id="shader-stage" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    <!-- Swiss Precision Instrument Topbar HUD -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="wordmark" data-nav-target="top" aria-label="弈鸣 Yiming">
+          <span class="dial-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="11.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/>
+              <path d="M16 7.5L18.3 13.7L24.5 16L18.3 18.3L16 24.5L13.7 18.3L7.5 16L13.7 13.7L16 7.5Z" fill="var(--accent)"/>
+            </svg>
+          </span>
+          <span class="wordmark-name">弈鸣</span>
+          <span class="wordmark-latin">Yiming</span>
+        </a>
+
+        <div class="telemetry-hud" aria-hidden="true">
+          <span class="led-dot"></span>
+          <span id="envProbe" class="tel-probe">WIN · --×-- @ 1.0x</span>
+          <span class="tel-sep">/</span>
+          <time id="liveClock" class="tel-clock">--:--:-- UTC+8</time>
+        </div>
+
+        <div class="tools">
+          <button type="button" class="tool-btn search-btn" data-open-cmd aria-label="打开快捷检索">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.5"/>
+              <path d="M13.2 13.2L17 17"/>
+            </svg>
+            <span class="tool-label" data-i18n="searchLabel">检索</span>
+            <kbd class="kbd-desktop-only"><span class="kbd-win">Ctrl+K</span><span class="kbd-mac">⌘K</span></kbd>
+            <span class="kbd-mobile-only visually-hidden" data-i18n="searchLabel">检索</span>
+          </button>
+
+          <button type="button" class="tool-btn theme-btn" data-theme-toggle aria-label="切换主题">
+            <svg class="theme-icon-moon" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z"/>
+            </svg>
+            <svg class="theme-icon-sun" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.5"/>
+              <path d="M10 2.5V4.4M10 15.6V17.5M2.5 10H4.4M15.6 10H17.5M4.7 4.7L6 6M14 14L15.3 15.3M15.3 4.7L14 6M6 14L4.7 15.3"/>
+            </svg>
+            <span class="tool-label" data-theme-label>曜黑</span>
+          </button>
+
+          <button type="button" class="tool-btn lang-btn" data-lang-toggle aria-label="切换语言">
+            <span data-lang-label>EN</span>
+          </button>
+
+          <button type="button" id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menuPanel" aria-label="打开导航抽屉">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fullscreen Frosted Mobile Drawer -->
+    <div id="menuPanel" class="menu-panel" hidden role="dialog" aria-modal="true" aria-label="站点导航">
+      <nav aria-label="章节跳转">
+        <a href="#top" data-menu-link="top" class="is-current" aria-current="location"><span>00</span><strong data-i18n="navTop">序 · 概览</strong></a>
+        <a href="#nova" data-menu-link="nova"><span>01</span><strong data-i18n="navNova">Nova · 双时态引擎</strong></a>
+        <a href="#apps" data-menu-link="apps"><span>02</span><strong data-i18n="navApps">原生器物 · Apple</strong></a>
+        <a href="#oss" data-menu-link="oss"><span>03</span><strong data-i18n="navOss">开源索引 · 6 仓库</strong></a>
+        <a href="#signal" data-menu-link="signal"><span>04</span><strong data-i18n="navSignal">信号台 · 直达</strong></a>
+      </nav>
+
+      <div class="menu-foot">
+        <div class="menu-controls">
+          <button type="button" class="tool-btn" data-lang-toggle>
+            <span data-lang-switch-label>切换英文 (EN)</span>
+          </button>
+          <button type="button" class="tool-btn" data-theme-toggle>
+            <span data-theme-label>曜黑</span>
+          </button>
+          <button type="button" class="tool-btn" data-sfx-toggle aria-pressed="false">
+            <span class="sfx-dot" aria-hidden="true"></span>
+            <span class="sfx-label" data-sfx-label>静音</span>
+          </button>
+        </div>
+        <p id="mobileEnvLine">LOCAL-FIRST · ZERO TELEMETRY · @zealxz</p>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- 00 / SPECIMEN & TRI-CHAMBER TELEMETRY DECK -->
+      <section id="top" class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="hero-identity" data-hero-rise style="--i:0">
+              <div class="avatar-ring">
+                <img src="assets/yiming-avatar.png" alt="弈鸣 Yiming" width="42" height="42" decoding="async">
+              </div>
+              <div class="hero-kicker">
+                <span class="led-dot" aria-hidden="true"></span>
+                <span data-scramble data-i18n="kicker">00 / INDIE MAKER · LOCAL-FIRST</span>
+              </div>
+            </div>
+
+            <h1 class="hero-title" data-hero-rise style="--i:1">
+              <span class="hero-zh">弈鸣<span class="hero-dot">.</span></span>
+              <span class="hero-en"><em>Yiming</em></span>
+            </h1>
+
+            <p class="hero-slogan" data-hero-rise style="--i:2">
+              <span data-i18n="statementPlain">独立造物。构建</span><em data-i18n="statementEm">本地优先 AI</em><span data-i18n="statementTail"> 与耐用原生器物。</span>
+            </p>
+
+            <div class="os-strip" aria-label="跨平台原生交付目标" data-hero-rise style="--i:3">
+              <span class="os-badge" data-os-badge="win"><i aria-hidden="true"></i>Windows x64 Native · 10.26 MiB nova.exe</span>
+              <span class="os-badge" data-os-badge="mac"><i aria-hidden="true"></i>macOS Universal</span>
+              <span class="os-badge" data-os-badge="linux"><i aria-hidden="true"></i>Linux x64 · Landlock</span>
+              <span class="os-badge" data-os-badge="mobile"><i aria-hidden="true"></i>WeChat · Telegram · iOS</span>
+            </div>
+
+            <div class="hero-actions" data-hero-rise style="--i:4">
+              <a href="https://zealxz.github.io/nova/" target="_blank" rel="noopener" class="btn btn-primary btn-magnetic" data-i18n="ctaNova">Nova 实时沙盒 ↗</a>
+              <a href="#nova" data-nav-target="nova" class="btn btn-secondary btn-magnetic" data-i18n="ctaStage">双时态推演 ↓</a>
+              <a href="#apps" data-nav-target="apps" class="btn btn-ghost btn-magnetic" data-i18n="ctaApps">原生器物</a>
+              <a href="https://github.com/zealxz" target="_blank" rel="noopener" class="btn btn-ghost btn-magnetic">GitHub ↗</a>
+            </div>
+          </div>
+
+          <!-- Swiss Precision Tri-Chamber Instrument Telemetry Deck -->
+          <aside class="instrument-deck glass-card" data-spotlight data-hero-rise style="--i:2" aria-label="精密仪器三联遥测舱">
+            <span class="fiducial f-tl" aria-hidden="true"></span>
+            <span class="fiducial f-tr" aria-hidden="true"></span>
+            <span class="fiducial f-bl" aria-hidden="true"></span>
+            <span class="fiducial f-br" aria-hidden="true"></span>
+
+            <a href="#nova" data-nav-target="nova" class="deck-chamber deck-primary">
+              <div class="chamber-head">
+                <span class="spec-code" data-scramble data-i18n="bento1Head">CH-01 · FLAGSHIP KERNEL</span>
+                <span class="spec-status is-live"><i aria-hidden="true"></i>v0.4.2</span>
+              </div>
+
+              <div class="chamber-title-row">
+                <div>
+                  <strong data-i18n="bento1Title">Nova v0.4.2 · 个人 AI 记忆内核</strong>
+                  <p data-i18n="bento1Sub">Rust 单二进制 · 双时态演化 · 7+ 模型实时热切</p>
+                </div>
+              </div>
+
+              <div class="pulse-scope" aria-hidden="true">
+                <svg viewBox="0 0 260 28" fill="none" preserveAspectRatio="none">
+                  <line x1="0" y1="14" x2="260" y2="14" class="scope-axis"/>
+                  <path class="scope-trace-bg" d="M0 14 H54 L62 14 L68 5 L75 23 L82 10 L88 14 H164 L170 14 L176 7 L182 21 L188 12 L194 14 H260"/>
+                  <path class="scope-trace-live" d="M0 14 H54 L62 14 L68 5 L75 23 L82 10 L88 14 H164 L170 14 L176 7 L182 21 L188 12 L194 14 H260"/>
+                </svg>
+                <span class="scope-readout">BI-TEMPORAL · 0.38ms</span>
+              </div>
+
+              <div class="chamber-metrics">
+                <div class="chamber-metric">
+                  <span>10.26 MiB</span>
+                  <small data-i18n="metricWin">Win 原生</small>
+                </div>
+                <div class="chamber-metric">
+                  <span>&lt; 1 ms</span>
+                  <small data-i18n="metricP95">p95 演化</small>
+                </div>
+                <div class="chamber-metric">
+                  <span>7+ LLM</span>
+                  <small data-i18n="metricRouter">模型热切</small>
+                </div>
+              </div>
+            </a>
+
+            <div class="deck-lower">
+              <a href="#apps" data-nav-target="apps" class="deck-chamber deck-cell">
+                <div class="chamber-head">
+                  <span class="spec-code">CH-02</span>
+                  <span class="spec-status">APPLE</span>
+                </div>
+                <div class="deck-kpi">05</div>
+                <strong data-i18n="bento2Title">Apple 原生应用</strong>
+                <p data-i18n="bento2Sub">砚 · 衡 · CleanOnce · TrialGuard · Preflight</p>
+              </a>
+
+              <a href="#oss" data-nav-target="oss" class="deck-chamber deck-cell">
+                <div class="chamber-head">
+                  <span class="spec-code">CH-03</span>
+                  <span class="spec-status">OSS · 06</span>
+                </div>
+                <div class="deck-kpi">0 B</div>
+                <strong data-i18n="bento3Title">本地离线主权</strong>
+                <p data-i18n="bento3Sub">零遥测 · 买断优先 · 6 开源仓</p>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 01 / NOVA INTERACTIVE BI-TEMPORAL CONSOLE -->
+      <section id="nova" class="section">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="eyebrow" data-scramble>01 / BI-TEMPORAL PERSONAL AI</p>
+              <h2 class="section-title" data-i18n="sec1Title">Nova · 双时态记忆拓扑</h2>
+            </div>
+            <p class="section-spec">10.26 MiB Win · 11.1 MiB RSS · p95 &le; 1 ms · Landlock · MIT</p>
+          </div>
+
+          <div id="novaSim" class="nova-stage glass-card is-beam" data-spotlight data-nova-outcome="idle" data-reveal style="--d:1">
+            <div class="nova-bar">
+              <div class="nova-bar-left">
+                <div class="nova-bar-brand">
+                  <span class="nova-emblem" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+                      <circle cx="18" cy="18" r="13.5" stroke="var(--amber)" stroke-width="2" stroke-dasharray="7 4.5" stroke-linecap="round"/>
+                      <path d="M18 8.5L20.5 15.5L27.5 18L20.5 20.5L18 27.5L15.5 20.5L8.5 18L15.5 15.5L18 8.5Z" fill="var(--accent)"/>
+                    </svg>
+                  </span>
+                  <span class="nova-led" aria-hidden="true"></span>
+                  <span class="nova-bar-title">NOVA v0.4.2 · BI-TEMPORAL CONSOLE</span>
+                </div>
+                <span class="nova-status-pill" data-nova-status data-tone="idle">READY</span>
+              </div>
+
+              <div class="router-pills" role="group" aria-label="热切换模型路由">
+                <button type="button" class="model-chip is-active" data-model="claude-5.5" data-model-label="Claude 5.5" aria-pressed="true">Claude 5.5</button>
+                <button type="button" class="model-chip" data-model="gpt-6.3" data-model-label="GPT-6.3" aria-pressed="false">GPT-6.3</button>
+                <button type="button" class="model-chip" data-model="gemini-4" data-model-label="Gemini 4" aria-pressed="false">Gemini 4</button>
+                <button type="button" class="model-chip" data-model="ollama" data-model-label="Ollama" aria-pressed="false">Ollama</button>
+              </div>
+            </div>
+
+            <div class="nova-subrow">
+              <p class="nova-summary" data-i18n="novaLiner">本地导入聊天归档，改口 &lt; 1 ms 双时态褪壳演化，触发红线时亮出历史日期凭证拦截。</p>
+              <div class="nova-delivery-row" aria-label="Nova 跨平台交付徽章">
+                <span class="os-badge" data-os-badge="win"><i aria-hidden="true"></i>Win x64 · 10.26 MiB</span>
+                <span class="os-badge" data-os-badge="mac"><i aria-hidden="true"></i>macOS</span>
+                <span class="os-badge" data-os-badge="linux"><i aria-hidden="true"></i>Linux · Landlock</span>
+                <span class="os-badge" data-os-badge="mobile"><i aria-hidden="true"></i>WeChat · TG · iOS</span>
+              </div>
+            </div>
+
+            <div class="nova-controls">
+              <button type="button" class="sim-btn sim-btn-pass is-active" data-nova-run="supersede" data-i18n="btnSupersede">▶ 改口双时态演化 (&lt;1ms)</button>
+              <button type="button" class="sim-btn sim-btn-block" data-nova-run="pushback" data-i18n="btnPushback">▶ 历史凭证阻断 (2025-09-01)</button>
+              <button type="button" class="sim-btn sim-btn-neutral" data-nova-run="ignite" data-i18n="btnIgnite">▶ 本地导入唤醒</button>
+
+              <div class="nova-readouts">
+                <div class="readout-chip">
+                  <span>LATENCY</span>
+                  <code data-nova-latency>0.38 ms</code>
+                </div>
+                <div class="readout-chip">
+                  <span>HASH</span>
+                  <code data-nova-hash>sha256:9f4c7a…e81a</code>
+                </div>
+              </div>
+            </div>
+
+            <!-- Desktop Horizontal SVG Topology (> 680px) -->
+            <div class="nova-graph-desktop">
+              <svg class="nova-svg" viewBox="0 0 860 192" fill="none" role="img" aria-label="Nova 双时态记忆拓扑图">
+                <path class="nova-edge" data-edge="old" data-order="1" d="M194 96 C234 96, 238 36, 276 36"/>
+                <path class="nova-edge" data-edge="new" data-order="1" d="M194 96 L276 96"/>
+                <path class="nova-edge" data-edge="guard" data-order="1" d="M194 96 C234 96, 238 156, 276 156"/>
+
+                <path class="nova-edge" data-edge="old-gate" data-order="2" d="M506 36 C538 36, 536 96, 566 96"/>
+                <path class="nova-edge" data-edge="new-gate" data-order="2" d="M506 96 L566 96"/>
+                <path class="nova-edge" data-edge="guard-gate" data-order="2" d="M506 156 C538 156, 536 96, 566 96"/>
+
+                <path class="nova-edge" data-edge="gate-router" data-order="3" d="M686 96 L724 96"/>
+
+                <g class="nova-node" data-node="archive" data-order="0">
+                  <rect x="14" y="68" width="180" height="56" rx="8"/>
+                  <text x="104" y="89" text-anchor="middle" class="n-kicker">LOCAL ARCHIVE · 0 B</text>
+                  <text x="104" y="109" text-anchor="middle" class="n-title" data-i18n="nodeSrc">ChatGPT / Claude 归档</text>
+                </g>
+
+                <g class="nova-node" data-node="old" data-order="1">
+                  <rect x="276" y="12" width="230" height="48" rx="8"/>
+                  <text x="391" y="31" text-anchor="middle" class="n-kicker">T1 · SUPERSEDED ARCHIVE</text>
+                  <text x="391" y="49" text-anchor="middle" class="n-title" data-i18n="nodeHabitOld">下午两点后仅低因咖啡</text>
+                </g>
+
+                <g class="nova-node" data-node="new" data-order="1">
+                  <rect x="276" y="72" width="230" height="48" rx="8"/>
+                  <text x="391" y="91" text-anchor="middle" class="n-kicker">T2 · ACTIVE L1 ATOM</text>
+                  <text x="391" y="109" text-anchor="middle" class="n-title" data-i18n="nodeHabitNew">下午一点后只喝绿茶</text>
+                </g>
+
+                <g class="nova-node" data-node="guard" data-order="1">
+                  <rect x="276" y="132" width="230" height="48" rx="8"/>
+                  <text x="391" y="151" text-anchor="middle" class="n-kicker">DECAY_EXEMPT · 2025-09-01</text>
+                  <text x="391" y="169" text-anchor="middle" class="n-title" data-i18n="nodeGuard">重度坚果过敏红线凭证</text>
+                </g>
+
+                <g class="nova-node" data-node="gate" data-order="2">
+                  <rect x="566" y="68" width="120" height="56" rx="8"/>
+                  <text x="626" y="89" text-anchor="middle" class="n-kicker">VERIFY GATE</text>
+                  <text x="626" y="109" text-anchor="middle" class="n-title" data-i18n="nodeGate">凭证校验门</text>
+                </g>
+
+                <g class="nova-node" data-node="router" data-order="3">
+                  <rect x="724" y="68" width="122" height="56" rx="8"/>
+                  <text x="785" y="89" text-anchor="middle" class="n-kicker">7+ ROUTER</text>
+                  <text id="svgActiveModel" x="785" y="109" text-anchor="middle" class="n-title">Claude 5.5</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Mobile Vertical Flow Cards (<= 680px) -->
+            <div class="nova-mobile-flow" aria-label="Nova 双时态移动端流式视图">
+              <div class="mflow-card" data-m-node="archive">
+                <div class="mflow-head">
+                  <span class="mflow-step">01 · LOCAL ARCHIVE</span>
+                  <span class="mflow-badge">0 B UPLOAD</span>
+                </div>
+                <strong class="mflow-title" data-i18n="nodeSrc">ChatGPT / Claude 归档</strong>
+              </div>
+
+              <div class="mflow-link" aria-hidden="true"><span></span></div>
+
+              <div class="mflow-stack">
+                <div class="mflow-card mflow-atom" data-m-node="old">
+                  <div class="mflow-head">
+                    <span class="mflow-step">T1 · SUPERSEDED</span>
+                    <span class="mflow-badge">ARCHIVED</span>
+                  </div>
+                  <strong class="mflow-title" data-i18n="nodeHabitOld">下午两点后仅低因咖啡</strong>
+                </div>
+
+                <div class="mflow-card mflow-atom" data-m-node="new">
+                  <div class="mflow-head">
+                    <span class="mflow-step">T2 · ACTIVE L1</span>
+                    <span class="mflow-badge">LIVE</span>
+                  </div>
+                  <strong class="mflow-title" data-i18n="nodeHabitNew">下午一点后只喝绿茶</strong>
+                </div>
+
+                <div class="mflow-card mflow-atom" data-m-node="guard">
+                  <div class="mflow-head">
+                    <span class="mflow-step">DECAY_EXEMPT</span>
+                    <span class="mflow-badge">2025-09-01</span>
+                  </div>
+                  <strong class="mflow-title" data-i18n="nodeGuard">重度坚果过敏红线凭证</strong>
+                </div>
+              </div>
+
+              <div class="mflow-link" aria-hidden="true"><span></span></div>
+
+              <div class="mflow-row-2">
+                <div class="mflow-card" data-m-node="gate">
+                  <div class="mflow-head">
+                    <span class="mflow-step">03 · GATE</span>
+                  </div>
+                  <strong class="mflow-title" data-i18n="nodeGate">凭证校验门</strong>
+                </div>
+
+                <div class="mflow-card" data-m-node="router">
+                  <div class="mflow-head">
+                    <span class="mflow-step">04 · ROUTER</span>
+                  </div>
+                  <strong id="mobileActiveModel" class="mflow-title">Claude 5.5</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timestamped Micro-Terminal Receipt -->
+            <div id="novaTerminal" class="nova-terminal" role="log" aria-live="polite"></div>
+
+            <div class="nova-foot">
+              <span class="nova-foot-meta">Web · WeChat · Telegram · CLI · MCP</span>
+              <div class="nova-links">
+                <a href="https://zealxz.github.io/nova/" target="_blank" rel="noopener" class="text-link" data-i18n="linkSandbox">交互沙盒 ↗</a>
+                <a href="https://github.com/zealxz/nova" target="_blank" rel="noopener" class="text-link">GitHub ↗</a>
+                <a href="https://zealxz.github.io/nova/#founding" target="_blank" rel="noopener" class="text-link muted" data-i18n="linkFounding">Founding 席位 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / SWISS ARCHITECTURAL CATALOG (12-COL ASYMMETRIC GALLERY) -->
+      <section id="apps" class="section">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="eyebrow" data-scramble>02 / NATIVE APPLE CATALOG</p>
+              <h2 class="section-title" data-i18n="sec2Title">原生器物</h2>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="应用分类筛选">
+              <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="fAll">全部 (5)</button>
+              <button type="button" class="filter-chip" data-filter="craft" role="tab" aria-selected="false" data-i18n="fCraft">书写与账务</button>
+              <button type="button" class="filter-chip" data-filter="util" role="tab" aria-selected="false" data-i18n="fUtil">清理与防扣费</button>
+              <button type="button" class="filter-chip" data-filter="pro" role="tab" aria-selected="false" data-i18n="fPro">macOS 审计</button>
+            </div>
+          </div>
+
+          <div class="apps-grid" id="appsGrid" data-active-filter="all">
+            <article class="app-card glass-card" data-cat="craft" data-spotlight data-tilt data-reveal style="--d:0">
+              <div class="app-rail">
+                <span class="app-index">01</span>
+                <span class="pill">CRAFT · HANDWRITING</span>
+                <span class="app-platform">iPadOS · iOS 18+</span>
+              </div>
+              <div class="app-header">
+                <div class="app-icon-plinth">
+                  <img src="assets/icons/inkstone.png" alt="砚 Inkstone" width="54" height="54" loading="lazy" decoding="async">
+                </div>
+                <div class="app-title-block">
+                  <h3 class="app-name">砚 <em>Inkstone</em></h3>
+                  <p class="app-tagline" data-i18n="inkLine">PencilKit 手写、PDF 批注、EPUB 双页阅读与逐笔录音回放。</p>
+                </div>
+              </div>
+              <ul class="app-points">
+                <li data-i18n="inkP1">时间轴逐笔音频回放，点按任意墨迹直达录音位置</li>
+                <li data-i18n="inkP2">端侧存储与开放格式导入导出，零云端强制绑定</li>
+              </ul>
+              <div class="app-foot">
+                <span class="app-pricing" data-i18n="inkModel">14 天试用 · $24.99 买断</span>
+                <div class="app-links">
+                  <a href="https://apps.apple.com/app/id6831061535" target="_blank" rel="noopener" class="text-link">App Store ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="app-card glass-card" data-cat="craft" data-spotlight data-tilt data-reveal style="--d:1">
+              <div class="app-rail">
+                <span class="app-index">02</span>
+                <span class="pill">LEDGER · INT64</span>
+                <span class="app-platform">iOS 18+ · 26 Currencies</span>
+              </div>
+              <div class="app-header">
+                <div class="app-icon-plinth">
+                  <img src="assets/icons/steelyard.png" alt="衡 Steelyard" width="54" height="54" loading="lazy" decoding="async">
+                </div>
+                <div class="app-title-block">
+                  <h3 class="app-name">衡 <em>Steelyard</em></h3>
+                  <p class="app-tagline" data-i18n="steelLine">Int64 整数货币引擎、算式键盘、快捷指令与端侧截图识图账本。</p>
+                </div>
+              </div>
+              <ul class="app-points">
+                <li data-i18n="steelP1">最小货币单位 Int64 记账，彻底杜绝浮点精度偏差</li>
+                <li data-i18n="steelP2">内置多币种算式键盘与 Shortcuts 一键入账</li>
+              </ul>
+              <div class="app-foot">
+                <span class="app-pricing" data-i18n="steelModel">核心与导出永久免费 · 可选 Pro</span>
+                <div class="app-links">
+                  <a href="https://apps.apple.com/app/id6838186470" target="_blank" rel="noopener" class="text-link">App Store ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="app-card glass-card" data-cat="util" data-spotlight data-tilt data-reveal style="--d:0">
+              <div class="app-rail">
+                <span class="app-index">03</span>
+                <span class="pill">MEDIA · VISION</span>
+                <span class="app-platform">iOS · iPadOS · macOS</span>
+              </div>
+              <div class="app-header">
+                <div class="app-icon-plinth">
+                  <img src="assets/icons/cleanonce.png" alt="CleanOnce" width="54" height="54" loading="lazy" decoding="async">
+                </div>
+                <div class="app-title-block">
+                  <h3 class="app-name">CleanOnce</h3>
+                  <p class="app-tagline" data-i18n="cleanLine">零网络权限 Vision 相似照优选与保留 GPS 的硬件 HEVC 视频压缩。</p>
+                </div>
+              </div>
+              <ul class="app-points">
+                <li data-i18n="cleanP1">纯端侧 Vision 聚类与清晰度评分，照片零离机</li>
+                <li data-i18n="cleanP2">硬件 HEVC 压缩并完整保留 EXIF 与 GPS 坐标</li>
+              </ul>
+              <div class="app-foot">
+                <span class="app-pricing" data-i18n="cleanModel">100 张免费 · $5.99 双端买断</span>
+                <div class="app-links">
+                  <a href="https://zhaoyiming.top/cleanonce/" target="_blank" rel="noopener" class="text-link muted">Web</a>
+                  <a href="https://apps.apple.com/app/id6840869415" target="_blank" rel="noopener" class="text-link">App Store ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="app-card glass-card" data-cat="util" data-spotlight data-tilt data-reveal style="--d:1">
+              <div class="app-rail">
+                <span class="app-index">04</span>
+                <span class="pill">GUARD · OCR</span>
+                <span class="app-platform">iOS · iPadOS · macOS</span>
+              </div>
+              <div class="app-header">
+                <div class="app-icon-plinth">
+                  <img src="assets/icons/trialguard.png" alt="TrialGuard" width="54" height="54" loading="lazy" decoding="async">
+                </div>
+                <div class="app-title-block">
+                  <h3 class="app-name">TrialGuard</h3>
+                  <p class="app-tagline" data-i18n="trialLine">高价周订阅年化警报、端侧收据 OCR 与 120 家离线退订库。</p>
+                </div>
+              </div>
+              <ul class="app-points">
+                <li data-i18n="trialP1">自动换算周订阅真实年化成本并提前触发续费提醒</li>
+                <li data-i18n="trialP2">内置 120 家常见服务离线退订路径，端侧 OCR 建档</li>
+              </ul>
+              <div class="app-foot">
+                <span class="app-pricing" data-i18n="trialModel">5 条免费 · $9.99 双端买断</span>
+                <div class="app-links">
+                  <a href="https://zhaoyiming.top/trialguard/" target="_blank" rel="noopener" class="text-link muted">Web</a>
+                  <a href="https://apps.apple.com/app/id6840869577" target="_blank" rel="noopener" class="text-link">App Store ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="app-card app-card-wide glass-card" data-cat="pro" data-spotlight data-tilt data-reveal style="--d:0">
+              <div class="app-wide-main">
+                <div class="app-rail">
+                  <span class="app-index">05</span>
+                  <span class="pill">AUDIT · AIR-GAPPED</span>
+                  <span class="app-platform">macOS 14+ · Offline</span>
+                </div>
+                <div class="app-header">
+                  <div class="app-icon-plinth">
+                    <img src="assets/icons/ediscovery-preflight.png" alt="eDiscovery Preflight" width="54" height="54" loading="lazy" decoding="async">
+                  </div>
+                  <div class="app-title-block">
+                    <h3 class="app-name">eDiscovery Preflight</h3>
+                    <p class="app-tagline" data-i18n="ediscLine">断网只读流式校验 Concordance .DAT / Opticon .OPT 电子证据包。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="app-wide-side">
+                <ul class="app-points">
+                  <li data-i18n="ediscP1">只读流式解析大体积卷册，覆盖 Bates 编号与路径完整性</li>
+                  <li data-i18n="ediscP2">离线运行与可核验检查报告，适配律所交付前预检</li>
+                </ul>
+                <div class="app-foot">
+                  <span class="app-pricing" data-i18n="ediscModel">16 规则免费 · macOS 原生</span>
+                  <div class="app-links">
+                    <a href="https://apps.apple.com/app/id6828493129" target="_blank" rel="noopener" class="text-link">Mac App Store ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / HIGH-DENSITY MECHANICAL OPEN-SOURCE DIRECTORY -->
+      <section id="oss" class="section">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="eyebrow" data-scramble>03 / MECHANICAL REPOSITORY INDEX</p>
+              <h2 class="section-title" data-i18n="sec3Title">开源索引</h2>
+            </div>
+            <a href="https://github.com/zealxz?tab=repositories" target="_blank" rel="noopener" class="more-link">github.com/zealxz ↗</a>
+          </div>
+
+          <div class="ledger glass-card" data-spotlight data-reveal style="--d:1">
+            <div class="ledger-header" aria-hidden="true">
+              <span>NO.</span>
+              <span>REPOSITORY</span>
+              <span>SPECIFICATION</span>
+              <span>RUNTIME</span>
+              <span></span>
+            </div>
+            <a href="https://github.com/zealxz/nova" target="_blank" rel="noopener" class="ledger-row">
+              <span class="ledger-no">01</span>
+              <span class="ledger-repo">zealxz/nova</span>
+              <span class="ledger-desc" data-i18n="ossNova">双时态本地个人 AI 伙伴单文件引擎</span>
+              <span class="ledger-tag">Rust · MIT</span>
+              <span class="ledger-go" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/zealxz/mcd-strategist" target="_blank" rel="noopener" class="ledger-row">
+              <span class="ledger-no">02</span>
+              <span class="ledger-repo">zealxz/mcd-strategist</span>
+              <span class="ledger-desc" data-i18n="ossMcd">基于 MCP 的热量与蛋白约束智能配餐求解器</span>
+              <span class="ledger-tag">Python · 105★</span>
+              <span class="ledger-go" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/zealxz/quietloop" target="_blank" rel="noopener" class="ledger-row">
+              <span class="ledger-no">03</span>
+              <span class="ledger-repo">zealxz/quietloop</span>
+              <span class="ledger-desc" data-i18n="ossQuiet">带可核验回执的个人 Agent 本地自省闭环</span>
+              <span class="ledger-tag">Python · 32★</span>
+              <span class="ledger-go" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/zealxz/LinkDock" target="_blank" rel="noopener" class="ledger-row">
+              <span class="ledger-no">04</span>
+              <span class="ledger-repo">zealxz/LinkDock</span>
+              <span class="ledger-desc" data-i18n="ossDock">可信局域网 macOS 原生 Android 投屏与控制伴侣</span>
+              <span class="ledger-tag">Swift · Apache-2.0</span>
+              <span class="ledger-go" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/zealxz/regulated-workflow-demo" target="_blank" rel="noopener" class="ledger-row">
+              <span class="ledger-no">05</span>
+              <span class="ledger-repo">zealxz/regulated-workflow-demo</span>
+              <span class="ledger-desc" data-i18n="ossAudit">带人工审批门控的本地优先文档抽取与变更审计流水线</span>
+              <span class="ledger-tag">Python · MIT</span>
+              <span class="ledger-go" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/zealxz/ai-collab-kit" target="_blank" rel="noopener" class="ledger-row">
+              <span class="ledger-no">06</span>
+              <span class="ledger-repo">zealxz/ai-collab-kit</span>
+              <span class="ledger-desc" data-i18n="ossCollab">面向自然语言与编程 Agent 协作的 Git Worktree 套件</span>
+              <span class="ledger-tag">JS · MIT</span>
+              <span class="ledger-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 / GRAND FINALE DIRECT SIGNAL TRANSMITTER -->
+      <footer id="signal" class="foot">
+        <div class="wrap signal-stage">
+          <div class="signal-grid" data-reveal>
+            <div class="signal-intro">
+              <p class="eyebrow" data-scramble>04 / DIRECT SIGNAL TRANSMITTER</p>
+              <h2 class="signal-headline">
+                <span data-i18n="sigHeadPlain">直接</span><em data-i18n="sigHeadEm">发信号</em><span data-i18n="sigHeadTail">。</span>
+              </h2>
+              <p class="signal-meta-line">
+                <span class="led-dot" aria-hidden="true"></span>
+                <span data-i18n="sigMeta">直连通道 · UTC+8 · 零中介</span>
+              </p>
+              <div id="signalToast" class="toast-line" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="contact-console glass-card" data-spotlight>
+              <span class="fiducial f-tl" aria-hidden="true"></span>
+              <span class="fiducial f-br" aria-hidden="true"></span>
+
+              <div class="channel-row">
+                <div class="channel-main">
+                  <span class="channel-label">01 / EMAIL · DIRECT</span>
+                  <a href="mailto:x592029162@gmail.com" class="channel-value">x592029162@gmail.com</a>
+                </div>
+                <button type="button" id="copyEmailBtn" class="copy-chip" data-i18n="btnCopy">复制</button>
+              </div>
+
+              <div class="channel-row">
+                <div class="channel-main">
+                  <span class="channel-label">02 / GITHUB · SOURCE</span>
+                  <a href="https://github.com/zealxz" target="_blank" rel="noopener" class="channel-value">github.com/zealxz</a>
+                </div>
+                <a href="https://github.com/zealxz" target="_blank" rel="noopener" class="copy-chip" aria-label="Open GitHub">↗</a>
+              </div>
+
+              <div class="channel-row">
+                <div class="channel-main">
+                  <span class="channel-label">03 / SOCIAL · MATRIX</span>
+                  <div class="sig-channels">
+                    <a href="#signal" data-social="x">X</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="#signal" data-social="xiaohongshu" data-i18n="socXhs">小红书</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="#signal" data-social="bilibili">Bilibili</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="#signal" data-social="douyin" data-i18n="socDy">抖音</a>
+                  </div>
+                </div>
+                <span class="channel-handle">弈鸣 / Yiming</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="foot-bottom">
+            <span>© 弈鸣 . Yiming (@zealxz)</span>
+            <div class="foot-meta">
+              <span>LOCAL-FIRST · ZERO TELEMETRY</span>
+              <a href="https://zealxz.github.io/nova/" target="_blank" rel="noopener">Nova</a>
+              <a href="https://github.com/zealxz" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Desktop Floating Precision Glass Dock (> 860px) with Spring-Damped Pill -->
+  <nav class="dock" aria-label="快捷导航栏">
+    <div class="dock-track" id="dockTrack">
+      <span class="dock-pill" id="dockPill" aria-hidden="true"></span>
+      <a href="#top" class="is-current" aria-current="location" data-dock-link="top" data-i18n="dockTop">序</a>
+      <a href="#nova" data-dock-link="nova" data-i18n="dockNova">Nova</a>
+      <a href="#apps" data-dock-link="apps" data-i18n="dockApps">器物</a>
+      <a href="#oss" data-dock-link="oss" data-i18n="dockOss">开源</a>
+      <a href="#signal" data-dock-link="signal" data-i18n="dockSignal">信号</a>
+    </div>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" class="dock-btn" data-open-cmd aria-label="打开命令面板">
+      <span class="kbd-win">Ctrl+K</span>
+      <span class="kbd-mac">⌘K</span>
+      <span class="kbd-mobile-only" data-i18n="searchLabel">检索</span>
+    </button>
+    <button type="button" class="dock-btn" data-sfx-toggle aria-pressed="false" aria-label="切换触感提示音">
+      <span class="sfx-dot" aria-hidden="true"></span>
+      <span class="sfx-label" data-sfx-label>静音</span>
+    </button>
+    <button type="button" class="dock-btn" data-theme-toggle aria-label="切换主题">
+      <span data-theme-label>曜黑</span>
+    </button>
+    <button type="button" class="dock-btn" data-lang-toggle aria-label="切换语言">
+      <span data-lang-label>EN</span>
+    </button>
+  </nav>
+
+  <!-- Command Palette (Ctrl+K / Cmd+K) -->
+  <div id="palette" class="search" hidden>
+    <div class="search-backdrop" data-close-cmd></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-label="命令与作品检索">
+      <div class="search-field">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.5"/>
+          <path d="M13.2 13.2L17 17"/>
+        </svg>
+        <input id="cmdInput" type="search" autocomplete="off" spellcheck="false" placeholder="输入命令或检索作品…">
+        <button type="button" class="search-close" data-close-cmd>ESC</button>
+      </div>
+      <div id="cmdList" class="search-results" role="listbox"></div>
+      <p class="search-hint">
+        <span class="kbd-desktop-only"><kbd>↑↓</kbd><span data-i18n="hintNav">选择</span></span>
+        <span class="kbd-desktop-only"><kbd>↵</kbd><span data-i18n="hintRun">执行</span></span>
+        <span class="kbd-desktop-only"><kbd>ESC</kbd><span data-i18n="hintClose">关闭</span></span>
+        <span class="kbd-mobile-only" data-i18n="hintTap">点按条目直达</span>
+      </p>
+    </div>
+  </div>
+
+  <script src="shader-stage.js" defer></script>
+  <script src="app.js?v=3" defer></script>
+</body>
+</html>
