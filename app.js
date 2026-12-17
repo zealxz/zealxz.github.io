@@ -2,7 +2,7 @@ const SOCIAL_PROFILE_URLS = {
   x: "https://x.com/yimingships",
   xiaohongshu: "https://www.xiaohongshu.com/user/profile/5d24508c000000001200c153",
   bilibili: "https://space.bilibili.com/5923694",
-  jike: "",
+  jike: "https://web.okjike.com/u/04dd6e0e-dd28-45a6-a183-4bce510cd1e1",
   douyin: ""
 };
 
