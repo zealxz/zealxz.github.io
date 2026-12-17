@@ -1,7 +1,8 @@
 const SOCIAL_PROFILE_URLS = {
-  x: "",
-  xiaohongshu: "",
-  bilibili: "",
+  x: "https://x.com/yimingships",
+  xiaohongshu: "https://www.xiaohongshu.com/user/profile/5d24508c000000001200c153",
+  bilibili: "https://space.bilibili.com/5923694",
+  jike: "",
   douyin: ""
 };
 
@@ -83,6 +84,7 @@ const I18N = {
     sigHeadTail: "。",
     sigMeta: "直连通道 · UTC+8 · 零中介",
     socXhs: "小红书",
+    socJk: "即刻",
     socDy: "抖音",
     btnCopy: "复制",
     btnCopied: "✓ 已复制",
@@ -203,6 +205,7 @@ const I18N = {
     sigHeadTail: ".",
     sigMeta: "DIRECT · UTC+8 · ZERO INTERMEDIARY",
     socXhs: "RedNote",
+    socJk: "Jike",
     socDy: "Douyin",
     btnCopy: "Copy",
     btnCopied: "✓ Copied",
