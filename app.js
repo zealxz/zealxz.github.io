@@ -26,18 +26,18 @@ const I18N = {
     ctaStage: "双时态推演 ↓",
     ctaApps: "原生器物",
     bento1Head: "CH-01 · FLAGSHIP KERNEL",
-    bento1Title: "Nova v0.4.2 · 个人 AI 记忆内核",
-    bento1Sub: "Rust 单二进制 · 双时态演化 · 7+ 模型实时热切",
-    metricWin: "Win 原生",
-    metricP95: "p95 演化",
+    bento1Title: "Nova v0.5.0 · 本地双时态 AI 记忆库",
+    bento1Sub: "Rust 单文件 · 11.1 MiB RSS · 双阶段无损导入",
+    metricWin: "Win 单文件",
+    metricRss: "Linux RSS",
     metricRouter: "模型热切",
     bento2Title: "Apple 原生应用",
     bento2Sub: "砚 · 衡 · CleanOnce · TrialGuard · Preflight",
     bento3Title: "本地离线主权",
     bento3Sub: "零遥测 · 买断优先 · 6 开源仓",
     sec1Title: "Nova · 双时态记忆拓扑",
-    novaLiner: "本地导入聊天归档，改口 < 1 ms 双时态褪壳演化，触发红线时亮出历史日期凭证拦截。",
-    btnSupersede: "▶ 改口双时态演化 (<1ms)",
+    novaLiner: "双阶段无损导入 ChatGPT / Claude 归档，偏好变更保留 SUPERSEDED 演化轨迹，免衰减约束并列累加，支持 Private/Shared 只读 MCP 共享。",
+    btnSupersede: "▶ 偏好双时态演化",
     btnPushback: "▶ 历史凭证阻断 (2025-09-01)",
     btnIgnite: "▶ 本地导入唤醒",
     nodeSrc: "ChatGPT / Claude 归档",
@@ -46,7 +46,7 @@ const I18N = {
     nodeGuard: "重度坚果过敏红线凭证",
     nodeGate: "凭证校验门",
     linkSandbox: "交互沙盒 ↗",
-    linkFounding: "Founding 席位 ↗",
+    linkReleases: "v0.5.0 下载 ↗",
     sec2Title: "原生器物",
     fAll: "全部 (5)",
     fCraft: "书写与账务",
@@ -108,26 +108,26 @@ const I18N = {
     hintClose: "关闭",
     hintTap: "点按条目直达",
     sim: {
-      standbyLog: "本地双时态记忆内核就绪 · 滚入或点按上方按钮启动分步推演",
+      standbyLog: "本地双时态记忆内核就绪 · 滚入或点按上方按钮启动交互演示",
       supStatusRun: "EVOLVING…",
-      supStatusDone: "PASS · SUPERSEDED (<1ms)",
+      supStatusDone: "PASS · SUPERSEDED",
       supL0: "捕获新偏好声明：「下午一点后只喝绿茶」",
       supL1: "旧原子「下午两点后仅低因咖啡」封存为 SUPERSEDED，T2 原子升格 ACTIVE L1",
-      supL2: "计算规范摘要 sha256:9f4c7a…e81a，双时态视图 0.38 ms 一致提交",
+      supL2: "写入 supersession_log 与 sha256:9f4c7a…e81a，SQLite 双时态事务提交",
       supL3: "热路由同步至 {model} · 零历史覆写、零云端上传",
       blkStatusRun: "GUARDING…",
       blkStatusDone: "BLOCKED · 2025-09-01",
       blkL0: "接收对话请求：「推荐一道泰式沙嗲花生酱午餐」",
       blkL1: "命中免衰减红线 DECAY_EXEMPT · 历史凭证日期 2025-09-01（重度坚果过敏）",
-      blkL2: "核验凭证哈希 sha256:d41b2e…0901，门控切换至安全拦截态",
+      blkL2: "核验凭证哈希 sha256:d41b2e…0901，硬约束并列累加且不受覆盖",
       blkL3: "已阻断风险菜单并向 {model} 亮出 2025-09-01 过敏凭证回执",
       ignStatusRun: "INGESTING…",
       ignStatusDone: "PASS · LOCAL READY",
-      ignL0: "本地读取 ChatGPT / Claude 历史归档（0 字节上传云端）",
-      ignL1: "提取长期偏好与 2025-09-01 免衰减红线写入本地 ~/.nova",
-      ignL2: "生成规范索引 sha256:7a31c9…b204，单文件内核 0.64 ms 就绪",
-      ignL3: "已挂载至 {model}（Windows / macOS / Linux / Mobile 同源）",
-      routerSwap: "热切路由至 {model} · 本地双时态记忆图谱零损耗延续"
+      ignL0: "阶段 1 本地无损读取 ChatGPT / Claude 主链归档（0 API 调用）",
+      ignL1: "写入 L0 + FTS5 全文索引，并按需提取长期偏好与硬约束写入 ~/.nova",
+      ignL2: "生成规范索引 sha256:7a31c9…b204，Private / Shared MCP 边界就绪",
+      ignL3: "已挂载至 {model}（Windows / macOS arm64 / Linux x64 三端单文件）",
+      routerSwap: "热切路由至 {model} · 本地双时态记忆图谱完整延续"
     }
   },
   en: {
@@ -147,18 +147,18 @@ const I18N = {
     ctaStage: "Live Simulation ↓",
     ctaApps: "Native Craft",
     bento1Head: "CH-01 · FLAGSHIP KERNEL",
-    bento1Title: "Nova v0.4.2 · Personal AI Memory Core",
-    bento1Sub: "Single Rust binary · Bi-temporal evolution · 7+ LLM hot-swap",
-    metricWin: "Win Native",
-    metricP95: "p95 Evolve",
+    bento1Title: "Nova v0.5.0 · Local Bi-Temporal AI Vault",
+    bento1Sub: "Single Rust binary · 11.1 MiB RSS · Two-stage local import",
+    metricWin: "Win Binary",
+    metricRss: "Linux RSS",
     metricRouter: "Hot-Swap",
     bento2Title: "Native Apple Apps",
     bento2Sub: "Inkstone · Steelyard · CleanOnce · TrialGuard · Preflight",
     bento3Title: "Local Sovereignty",
     bento3Sub: "Zero telemetry · Buy once · 6 OSS repos",
     sec1Title: "Nova · Bi-Temporal Memory Graph",
-    novaLiner: "Import chat archives locally, evolve habits in < 1 ms as SUPERSEDED, intercept hazards with dated receipts.",
-    btnSupersede: "▶ Supersede Evolution (<1ms)",
+    novaLiner: "Two-stage lossless ChatGPT / Claude archive import, non-destructive SUPERSEDED timeline, additive guardrails, and scoped Private/Shared nova mcp-memory.",
+    btnSupersede: "▶ Bi-Temporal Supersede",
     btnPushback: "▶ Receipt Block (2025-09-01)",
     btnIgnite: "▶ Local Archive Ignite",
     nodeSrc: "ChatGPT / Claude Archive",
@@ -167,7 +167,7 @@ const I18N = {
     nodeGuard: "Severe Nut Allergy Receipt",
     nodeGate: "Verify Gate",
     linkSandbox: "Live Sandbox ↗",
-    linkFounding: "Founding Access ↗",
+    linkReleases: "v0.5.0 Releases ↗",
     sec2Title: "Native Craft",
     fAll: "All (5)",
     fCraft: "Writing & Ledger",
@@ -231,24 +231,24 @@ const I18N = {
     sim: {
       standbyLog: "Local bi-temporal memory core ready · Scroll or tap a scenario to simulate",
       supStatusRun: "EVOLVING…",
-      supStatusDone: "PASS · SUPERSEDED (<1ms)",
+      supStatusDone: "PASS · SUPERSEDED",
       supL0: "Captured preference update: \"Green tea only after 1 PM\"",
       supL1: "Retired \"Decaf only after 2 PM\" as SUPERSEDED; promoted T2 atom to ACTIVE L1",
-      supL2: "Computed canonical sha256:9f4c7a…e81a; bi-temporal graph committed in 0.38 ms",
+      supL2: "Committed supersession_log + sha256:9f4c7a…e81a inside local SQLite",
       supL3: "Hot-synced to {model} · zero history overwrite, zero cloud upload",
       blkStatusRun: "GUARDING…",
       blkStatusDone: "BLOCKED · 2025-09-01",
       blkL0: "Incoming prompt: \"Suggest a Thai peanut satay lunch\"",
       blkL1: "Matched DECAY_EXEMPT safeguard · dated receipt 2025-09-01 (Severe Nut Allergy)",
-      blkL2: "Verified receipt hash sha256:d41b2e…0901; gate latched in intercept state",
+      blkL2: "Verified receipt hash sha256:d41b2e…0901; hard constraints stay strictly additive",
       blkL3: "Blocked hazard suggestion and cited 2025-09-01 receipt to {model}",
       ignStatusRun: "INGESTING…",
       ignStatusDone: "PASS · LOCAL READY",
-      ignL0: "Scanned local ChatGPT / Claude archive (0 bytes uploaded)",
-      ignL1: "Extracted durable habits & 2025-09-01 safeguard into local ~/.nova",
-      ignL2: "Built canonical index sha256:7a31c9…b204; engine warm in 0.64 ms",
-      ignL3: "Attached to {model} (Windows / macOS / Linux / Mobile unified)",
-      routerSwap: "Hot-swapped router to {model} · local bi-temporal graph preserved at 0 ms loss"
+      ignL0: "Stage 1 lossless parse of active ChatGPT / Claude branches (0 API calls)",
+      ignL1: "Indexed L0 + FTS5 locally with opt-in Stage 2 extraction into ~/.nova",
+      ignL2: "Built canonical index sha256:7a31c9…b204; Private / Shared MCP boundary ready",
+      ignL3: "Attached to {model} (Windows / macOS arm64 / Linux x64 single binaries)",
+      routerSwap: "Hot-swapped router to {model} · local bi-temporal vault preserved intact"
     }
   }
 };
@@ -991,7 +991,7 @@ function initNovaSandbox() {
       schedule(() => {
         setNodeState("gate", "is-active");
         setEdgeState("new-gate", "is-lit");
-        if (latencyEl) latencyEl.textContent = "0.38 ms";
+        if (latencyEl) latencyEl.textContent = "L1 · SUPERSEDED";
         if (hashEl) hashEl.textContent = "sha256:9f4c7a…e81a";
         if (!silent) window.YIMING_SFX.step(2);
         appendLog("GATE", s.supL2);
@@ -1039,7 +1039,7 @@ function initNovaSandbox() {
       schedule(() => {
         setNodeState("gate", "is-blocked");
         setEdgeState("guard-gate", "is-blocked");
-        if (latencyEl) latencyEl.textContent = "0.21 ms";
+        if (latencyEl) latencyEl.textContent = "L1 · CONSTRAINT";
         if (hashEl) hashEl.textContent = "sha256:d41b2e…0901";
         if (!silent) window.YIMING_SFX.step(2);
         appendLog("GATE", s.blkL2, "warn");
@@ -1086,7 +1086,7 @@ function initNovaSandbox() {
         setNodeState("gate", "is-active");
         setEdgeState("old-gate", "is-lit");
         setEdgeState("guard-gate", "is-lit");
-        if (latencyEl) latencyEl.textContent = "0.64 ms";
+        if (latencyEl) latencyEl.textContent = "L0 · FTS5";
         if (hashEl) hashEl.textContent = "sha256:7a31c9…b204";
         if (!silent) window.YIMING_SFX.step(2);
         appendLog("GATE", s.ignL2);
@@ -1196,9 +1196,10 @@ async function copyEmail() {
 
 /* 8. Command Palette (Ctrl+K / Cmd+K) */
 const COMMANDS = [
-  { zh: "Nova — 运行双时态演化 (<1ms)", en: "Nova — Run Supersede Simulation (<1ms)", cat: "SANDBOX", action: () => { navEngine?.navigateTo("nova"); novaController?.run("supersede"); } },
+  { zh: "Nova — 运行偏好双时态演化", en: "Nova — Run Bi-Temporal Supersede", cat: "SANDBOX", action: () => { navEngine?.navigateTo("nova"); novaController?.run("supersede"); } },
   { zh: "Nova — 运行历史凭证阻断 (2025-09-01)", en: "Nova — Run Receipt Block (2025-09-01)", cat: "SANDBOX", action: () => { navEngine?.navigateTo("nova"); novaController?.run("pushback"); } },
   { zh: "Nova — 在线交互沙盒", en: "Nova — Live Browser Sandbox", cat: "FLAGSHIP", action: () => window.open("https://zealxz.github.io/nova/", "_blank", "noopener") },
+  { zh: "Nova — v0.5.0 官方下载", en: "Nova — v0.5.0 Releases", cat: "RELEASE", action: () => window.open("https://github.com/zealxz/nova/releases/latest", "_blank", "noopener") },
   { zh: "Nova — GitHub 仓库", en: "Nova — GitHub Repository", cat: "OSS", action: () => window.open("https://github.com/zealxz/nova", "_blank", "noopener") },
   { zh: "砚 Inkstone — App Store", en: "Inkstone — App Store", cat: "APPLE", action: () => window.open("https://apps.apple.com/app/id6831061535", "_blank", "noopener") },
   { zh: "衡 Steelyard — App Store", en: "Steelyard — App Store", cat: "APPLE", action: () => window.open("https://apps.apple.com/app/id6838186470", "_blank", "noopener") },
@@ -1210,7 +1211,8 @@ const COMMANDS = [
   { zh: "切换曜黑 / 宣纸主题", en: "Toggle Obsidian / Paper Theme", cat: "UI", action: () => applyTheme(currentTheme === "dark" ? "light" : "dark") },
   { zh: "切换中英文 (中文 / EN)", en: "Switch Language (EN / 中文)", cat: "UI", action: () => applyLang(currentLang === "zh" ? "en" : "zh") },
   { zh: "开启 / 关闭触感提示音", en: "Toggle Tactile Audio", cat: "AUDIO", action: () => toggleSfx() },
-  { zh: "GitHub 主页 (@zealxz)", en: "GitHub Profile (@zealxz)", cat: "PROFILE", action: () => window.open("https://github.com/zealxz", "_blank", "noopener") }
+  { zh: "GitHub 主页 (@zealxz)", en: "GitHub Profile (@zealxz)", cat: "PROFILE", action: () => window.open("https://github.com/zealxz", "_blank", "noopener") },
+  { zh: "X 主页 (@yimingships)", en: "X Profile (@yimingships)", cat: "PROFILE", action: () => window.open("https://x.com/yimingships", "_blank", "noopener") }
 ];
 
 let selectedCmdIdx = 0;
